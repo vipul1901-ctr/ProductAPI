@@ -12,6 +12,21 @@ namespace ProductAPI.Controllers
         [HttpGet("GetAllProducts", Name ="GetAllProducts")]
         public async Task<IActionResult> GetAll() => Ok(await _service.GetAllAsync());
 
+
+        [HttpGet("search")]
+        public async Task<IActionResult> Search(
+    [FromQuery] string? name,
+    [FromQuery] string? category)
+        {
+            var products = await _service.SearchAsync(name, category);
+
+            if (!products.Any())
+                return NotFound("No products found.");
+
+            return Ok(products);
+        }
+
+
         [HttpGet("{id}" , Name ="GetProductById")]
         public async Task<IActionResult> GetById(int id)
         {
