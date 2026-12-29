@@ -1,6 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using System.ComponentModel.DataAnnotations;
-
+//for gitHub checking
 namespace ProductAPI
 {
     public class Product
